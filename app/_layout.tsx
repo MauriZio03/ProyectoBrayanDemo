@@ -11,39 +11,45 @@ import 'react-native-reanimated';
 
 
 function InitialLoading() {
+  const { colors } = useThemeContext();
+
   return (
-    <View style={{
-      flex: 1,
-      backgroundColor: '#E6F4FE', // Color fijo temporal
-      justifyContent: 'center',
-      alignItems: 'center'
-    }}>
-      {/* Logo de la aplicación */}
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
       <Image
         source={require('@/assets/images/logo_app.png')}
         style={{
-          width: 120,
-          height: 120,
+          width: 140,
+          height: 140,
           resizeMode: 'contain',
           marginBottom: 30,
         }}
       />
 
-      {/* Indicator de carga */}
-      <ActivityIndicator size="large" color="#769baa" />
+      <ActivityIndicator
+        size="large"
+        color={colors.primary}
+      />
 
-      {/* Texto de carga */}
-      <Text style={{
-        marginTop: 20,
-        color: '#FFFFFF',
-        fontSize: 16
-      }}>
+      <Text
+        style={{
+          marginTop: 20,
+          color: colors.text,
+          fontSize: 16,
+          fontWeight: '500',
+        }}
+      >
         Cargando...
       </Text>
     </View>
   );
 }
-
 
 function StackLayout() {
   const { colors, isDarkMode } = useThemeContext();
@@ -85,6 +91,7 @@ function StackLayout() {
             backgroundColor: colors.background,
           },
           headerShadowVisible: false,
+
         }}
       >
         {/* Redirigir automáticamente según autenticación */}
@@ -107,11 +114,20 @@ function StackLayout() {
         )}
 
         <Stack.Screen
-          name="detailclient"
+          name="changePassword"
           options={{
             presentation: 'card',
-            headerShown: true,
-            title: 'Detalle del Cliente',
+            headerShown: false,
+            title: 'Cambiar contraseña',
+          }}
+        />
+
+        <Stack.Screen
+          name="createAccount"
+          options={{
+            presentation: 'card',
+            headerShown: false,
+            title: 'Crear Cuenta',
           }}
         />
       </Stack>

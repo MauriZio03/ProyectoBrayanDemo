@@ -1,4 +1,3 @@
-
 import InputField from '@/components/InputField';
 import Logo from '@/components/Logo';
 import { ThemedText } from '@/components/ThemedText';
@@ -36,7 +35,6 @@ export default function LoginScreen() {
     const { colors } = useThemeContext();
     const { login, loading, error, clearError } = useAuth();
 
-    // Efecto para limpiar errores al montar el componente
     useEffect(() => {
         if (error) {
             clearError();
@@ -75,7 +73,7 @@ export default function LoginScreen() {
                     <View style={styles.header}>
                         <Logo style={styles.logo} />
                         <ThemedText type="title" style={[styles.title, { color: colors.text }]}>
-                             
+                            Bienvenido
                         </ThemedText>
                         <ThemedText style={[styles.subtitle, { color: colors.textSecondary }]}>
                             Inicia sesión en tu cuenta
@@ -140,10 +138,32 @@ export default function LoginScreen() {
                             </TouchableOpacity>
                         </View>
 
+                        {/* Enlaces de navegación */}
+                        <View style={styles.linksContainer}>
+                            <TouchableOpacity
+                                onPress={() => router.push("/changePassword")}
+                                style={styles.linkButton}
+                            >
+                                <Ionicons name="key-outline" size={16} color={colors.primary} />
+                                <ThemedText style={[styles.linkText, { color: colors.primary }]}>
+                                    ¿Olvidaste tu contraseña?
+                                </ThemedText>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                onPress={() => router.push("/createAccount")}
+                                style={styles.linkButton}
+                            >
+                                <Ionicons name="person-add-outline" size={16} color={colors.primary} />
+                                <ThemedText style={[styles.linkText, { color: colors.primary }]}>
+                                    Crear cuenta
+                                </ThemedText>
+                            </TouchableOpacity>
+                        </View>
 
                         <View style={styles.separatorContainer}>
                             <View style={[styles.separatorLine, { backgroundColor: colors.border }]} />
-                            <ThemedText style={[ { color: colors.textSecondary }]}>
+                            <ThemedText style={[{ color: colors.textSecondary }]}>
                                 o
                             </ThemedText>
                             <View style={[styles.separatorLine, { backgroundColor: colors.border }]} />
@@ -164,6 +184,13 @@ export default function LoginScreen() {
                             onPress={startSesion}
                             disabled={isLoading}
                         />
+
+                        {/* Mensaje de bienvenida para nuevos usuarios */}
+                        <View style={styles.welcomeMessage}>
+                            <ThemedText style={[styles.welcomeText, { color: colors.textSecondary }]}>
+                                ¿Eres nuevo? Regístrate para comenzar
+                            </ThemedText>
+                        </View>
                     </View>
 
                     {/* Footer */}
@@ -191,18 +218,18 @@ const styles = StyleSheet.create({
     },
     header: {
         alignItems: 'center',
-        marginBottom: hp('10%'),
+        marginBottom: hp('8%'),
     },
     logo: {
-        width: wp('40%'),
-        height: hp('15%'),
+        width: wp('50%'),
+        height: hp('20%'),
         resizeMode: "contain",
         marginBottom: hp('2%'),
     },
     separatorContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginVertical: hp('3%'),
+        marginVertical: hp('2%'),
     },
     separatorLine: {
         flex: 1,
@@ -219,7 +246,7 @@ const styles = StyleSheet.create({
     },
     formContainer: {
         width: '100%',
-        marginBottom: hp('5%'),
+        marginBottom: hp('3%'),
     },
     inputContainer: {
         flexDirection: 'row',
@@ -239,22 +266,41 @@ const styles = StyleSheet.create({
     eyeIcon: {
         padding: 5,
     },
-    forgotPassword: {
-        alignSelf: 'flex-end',
-        marginBottom: hp('4%'),
-        fontSize: wp('3.8%'),
+    linksContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: hp('2%'),
+        paddingHorizontal: 5,
+    },
+    linkButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 8,
+    },
+    linkText: {
+        fontSize: wp('3.5%'),
+        marginLeft: 6,
         fontWeight: '500',
     },
     loginButton: {
         paddingVertical: hp('2.2%'),
         borderRadius: 12,
-        marginBottom: hp('3%'),
+        marginTop: hp('1%'),
     },
     loginText: {
         fontSize: wp('4.2%'),
         fontWeight: 'bold',
         textAlign: 'center',
         flex: 1,
+    },
+    welcomeMessage: {
+        alignItems: 'center',
+        marginTop: hp('2%'),
+    },
+    welcomeText: {
+        fontSize: wp('3.5%'),
+        fontStyle: 'italic',
     },
     footer: {
         marginTop: 'auto',

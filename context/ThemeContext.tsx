@@ -5,55 +5,54 @@ import { useColorScheme } from 'react-native';
 
 const AppColors = {
   light: {
-    background: '#F4F9F4',          // Blanco verdoso muy suave
+    background: '#FFF6F3',          // Blanco cálido muy suave
     headerBackground: '#FFFFFF',
     cardBackground: '#FFFFFF',
 
-    text: '#1E2D24',                // Verde oscuro casi negro
-    textSecondary: '#5F7A6D',
+    text: '#1A1A1A',
+    textSecondary: '#5A5A5A',
 
-    primary: '#1B8F4D',             // Verde principal
-    buttonBackground: '#1B8F4D',
+    primary: '#D62828',             // Rojo corporativo elegante
+    accent: '#FF551E',              // Naranja del logo
+    buttonBackground: '#D62828',
     buttonText: '#FFFFFF',
 
-    success: '#27AE60',             // Verde éxito
-    warning: '#F39C12',
-    danger: '#D64541',              // Rojo elegante
+    success: '#2E7D32',
+    warning: '#F9A825',
+    danger: '#B00020',
 
-    icon: '#4F5B57',
-    border: '#DDE6E1',
+    icon: '#444444',
+    border: '#E6E6E6',
 
     tabBarBackground: '#FFFFFF',
-    tabBarActiveTint: '#1B8F4D',
-    tabBarInactiveTint: '#8E8E93',
-    tabBarLabelActive: '#1B8F4D',
-    tabBarLabelInactive: '#8E8E93',
+    tabBarActiveTint: '#D62828',
+    tabBarInactiveTint: '#9E9E9E',
   },
   dark: {
-    background: '#121A16',          // Negro con toque verde
-    headerBackground: '#18231E',
-    cardBackground: '#1E2A24',
+    background: '#0D0D0D',          // Negro elegante
+    headerBackground: '#141414',
+    cardBackground: '#1C1C1C',
 
-    text: '#E8F5EC',
-    textSecondary: '#A8C1B3',
+    text: '#FFFFFF',
+    textSecondary: '#B3B3B3',
 
-    primary: '#2ECC71',             // Verde brillante
-    buttonBackground: '#2ECC71',
-    buttonText: '#0F1A14',
+    primary: '#FF3B30',             // Rojo vibrante premium
+    accent: '#FF551E',              // Naranja del logo
+    buttonBackground: '#FF3B30',
+    buttonText: '#FFFFFF',
 
-    success: '#27AE60',
-    warning: '#F1C40F',
-    danger: '#E74C3C',              // Rojo fuerte controlado
+    success: '#4CAF50',
+    warning: '#FBC02D',
+    danger: '#FF5252',
 
-    icon: '#A0B7AB',
-    border: '#2A3A33',
+    icon: '#CCCCCC',
+    border: '#2A2A2A',
 
-    tabBarBackground: '#18231E',
-    tabBarActiveTint: '#2ECC71',
-    tabBarInactiveTint: '#7D8F86',
-    tabBarLabelActive: '#FFFFFF',
-    tabBarLabelInactive: '#7D8F86',
-  },
+    tabBarBackground: '#141414',
+    tabBarActiveTint: '#FF3B30',
+    tabBarInactiveTint: '#777777',
+  }
+
 };
 
 type ThemeContextType = {

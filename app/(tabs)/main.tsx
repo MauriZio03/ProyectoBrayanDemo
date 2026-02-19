@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from "expo-router";
 import React, { useState } from 'react';
 import {
+    Alert,
     Dimensions,
     FlatList,
     Image,
@@ -108,7 +109,7 @@ export default function HomeScreen() {
 
     // Función para renderizar cada producto destacado
     const renderFeaturedProduct = ({ item }) => (
-        <TouchableOpacity 
+        <TouchableOpacity
             style={[styles.productCard, { backgroundColor: colors.cardBackground }]}
             onPress={() => Alert.alert('Producto', `Has seleccionado: ${item.nombre}`)}
         >
@@ -120,7 +121,7 @@ export default function HomeScreen() {
                     </View>
                 )}
             </View>
-            
+
             <View style={styles.productInfo}>
                 <ThemedText style={[styles.productName, { color: colors.text }]}>
                     {item.nombre}
@@ -128,7 +129,7 @@ export default function HomeScreen() {
                 <ThemedText style={[styles.productDescription, { color: colors.textSecondary }]}>
                     {item.descripcion}
                 </ThemedText>
-                
+
                 <View style={styles.productFooter}>
                     <View>
                         <ThemedText style={[styles.productPrice, { color: colors.primary }]}>
@@ -141,8 +142,8 @@ export default function HomeScreen() {
                             </ThemedText>
                         </View>
                     </View>
-                    
-                    <TouchableOpacity 
+
+                    <TouchableOpacity
                         style={[styles.buyButton, { backgroundColor: colors.buttonBackground }]}
                         onPress={() => Alert.alert('Comprar', 'Funcionalidad de compra')}
                     >
@@ -155,27 +156,38 @@ export default function HomeScreen() {
 
     // Función para renderizar cada oferta especial
     const renderSpecialOffer = ({ item }) => (
-        <TouchableOpacity 
-            style={[styles.offerCard, { backgroundColor: item.color }]}
+        <TouchableOpacity
+            style={[styles.offerCard, { backgroundColor: colors.cardBackground }]}
             onPress={() => Alert.alert('Oferta', `Has seleccionado: ${item.titulo}`)}
         >
-            <View style={styles.offerHeader}>
-                <ThemedText style={styles.offerTitle}>{item.titulo}</ThemedText>
-                <View style={styles.offerPoints}>
+            <View style={[styles.offerHeader, { borderBottomColor: colors.border }]}>
+                <ThemedText style={[styles.offerTitle, { color: colors.text }]}>
+                    {item.titulo}
+                </ThemedText>
+                <View style={[styles.offerPoints, { backgroundColor: colors.primary }]}>
                     <Ionicons name="star" size={16} color="#FFF" />
                     <ThemedText style={styles.offerPointsText}>{item.puntosRequeridos}</ThemedText>
                 </View>
             </View>
-            
-            <ThemedText style={styles.offerDescription}>{item.descripcion}</ThemedText>
-            
+
+            <ThemedText style={[styles.offerDescription, { color: colors.textSecondary }]}>
+                {item.descripcion}
+            </ThemedText>
+
             <View style={styles.offerFooter}>
-                <Ionicons name="time-outline" size={14} color="#FFF" />
-                <ThemedText style={styles.offerValidUntil}>Válido hasta: {item.validoHasta}</ThemedText>
+                <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
+                <ThemedText style={[styles.offerValidUntil, { color: colors.textSecondary }]}>
+                    Válido hasta: {item.validoHasta}
+                </ThemedText>
+            </View>
+
+            {/* Indicador visual de oferta */}
+            <View style={[styles.offerBadge, { backgroundColor: colors.accent }]}>
+                <Ionicons name="flash" size={12} color="#FFF" />
+                <ThemedText style={styles.offerBadgeText}>Oferta Especial</ThemedText>
             </View>
         </TouchableOpacity>
     );
-
     // Función para renderizar el header de la pantalla
     const renderHeader = () => (
         <View style={styles.header}>
@@ -185,13 +197,13 @@ export default function HomeScreen() {
                         ¡Bienvenido de nuevo!
                     </ThemedText>
                     <ThemedText style={[styles.userName, { color: colors.text }]}>
-                        {user?.Username || 'Usuario'}
+                        {user?.username || 'Usuario'}
                     </ThemedText>
                 </View>
-                
-                <TouchableOpacity 
+
+                <TouchableOpacity
                     style={[styles.profileButton, { backgroundColor: colors.cardBackground }]}
-                    onPress={() => router.push('/profile')}
+                    onPress={() => router.push('/config')}
                 >
                     <Ionicons name="person-outline" size={24} color={colors.text} />
                 </TouchableOpacity>
@@ -205,13 +217,13 @@ export default function HomeScreen() {
                         <ThemedText style={styles.levelText}>{USER_POINTS.nivel}</ThemedText>
                     </View>
                 </View>
-                
+
                 <View style={styles.pointsMain}>
                     <View style={styles.pointsCircle}>
                         <ThemedText style={styles.pointsNumber}>{USER_POINTS.disponibles}</ThemedText>
                         <ThemedText style={styles.pointsLabel}>disponibles</ThemedText>
                     </View>
-                    
+
                     <View style={styles.pointsStats}>
                         <View style={styles.statItem}>
                             <ThemedText style={styles.statValue}>{USER_POINTS.acumulados}</ThemedText>
@@ -224,14 +236,14 @@ export default function HomeScreen() {
                         </View>
                     </View>
                 </View>
-                
+
                 <View style={styles.progressContainer}>
                     <View style={styles.progressBar}>
-                        <View 
+                        <View
                             style={[
-                                styles.progressFill, 
+                                styles.progressFill,
                                 { width: `${(USER_POINTS.disponibles / USER_POINTS.proximoNivel) * 100}%` }
-                            ]} 
+                            ]}
                         />
                     </View>
                     <ThemedText style={styles.progressText}>
@@ -240,8 +252,8 @@ export default function HomeScreen() {
                 </View>
 
                 {/* Beneficios del nivel */}
-                <ScrollView 
-                    horizontal 
+                <ScrollView
+                    horizontal
                     showsHorizontalScrollIndicator={false}
                     style={styles.benefitsContainer}
                 >
@@ -256,33 +268,33 @@ export default function HomeScreen() {
 
             {/* Tabs de navegación */}
             <View style={styles.tabContainer}>
-                <TouchableOpacity 
+                <TouchableOpacity
                     style={[
-                        styles.tab, 
+                        styles.tab,
                         selectedTab === 'productos' && [styles.activeTab, { borderBottomColor: colors.primary }]
                     ]}
                     onPress={() => setSelectedTab('productos')}
                 >
-                    <ThemedText 
+                    <ThemedText
                         style={[
-                            styles.tabText, 
+                            styles.tabText,
                             { color: selectedTab === 'productos' ? colors.primary : colors.textSecondary }
                         ]}
                     >
                         Productos Destacados
                     </ThemedText>
                 </TouchableOpacity>
-                
-                <TouchableOpacity 
+
+                <TouchableOpacity
                     style={[
-                        styles.tab, 
+                        styles.tab,
                         selectedTab === 'ofertas' && [styles.activeTab, { borderBottomColor: colors.primary }]
                     ]}
                     onPress={() => setSelectedTab('ofertas')}
                 >
-                    <ThemedText 
+                    <ThemedText
                         style={[
-                            styles.tabText, 
+                            styles.tabText,
                             { color: selectedTab === 'ofertas' ? colors.primary : colors.textSecondary }
                         ]}
                     >
@@ -555,25 +567,28 @@ const styles = StyleSheet.create({
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.05,
         shadowRadius: 2,
+        position: 'relative',
+        overflow: 'hidden',
     },
     offerHeader: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: hp('1%'),
+        marginBottom: hp('1.5%'),
+        paddingBottom: hp('1%'),
+        borderBottomWidth: 1,
     },
     offerTitle: {
         fontSize: wp('4.2%'),
         fontWeight: 'bold',
-        color: '#FFF',
+        flex: 1,
     },
     offerPoints: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: 'rgba(255,255,255,0.2)',
-        paddingHorizontal: wp('2%'),
-        paddingVertical: hp('0.3%'),
-        borderRadius: 10,
+        paddingHorizontal: wp('3%'),
+        paddingVertical: hp('0.5%'),
+        borderRadius: 20,
     },
     offerPointsText: {
         color: '#FFF',
@@ -581,25 +596,38 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginLeft: wp('1%'),
     },
+
     offerDescription: {
         fontSize: wp('3.5%'),
-        color: '#FFF',
-        opacity: 0.9,
-        marginBottom: hp('1%'),
+        marginBottom: hp('1.5%'),
+        lineHeight: hp('2.2%'),
     },
     offerFooter: {
         flexDirection: 'row',
         alignItems: 'center',
+        marginTop: hp('0.5%'),
     },
     offerValidUntil: {
         fontSize: wp('3%'),
+        marginLeft: wp('1%'),
+    },
+    offerBadge: {
+        position: 'absolute',
+        top: wp('2%'),
+        right: wp('-4%'),
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: wp('4%'),
+        paddingVertical: hp('0.4%'),
+        transform: [{ rotate: '45deg' }],
+        width: wp('25%'),
+        justifyContent: 'center',
+    },
+    offerBadgeText: {
         color: '#FFF',
-        opacity: 0.8,
+        fontSize: wp('2.5%'),
+        fontWeight: 'bold',
         marginLeft: wp('1%'),
     },
 });
 
-// Alerta temporal para navegación
-const Alert = (title, message) => {
-    console.log(`${title}: ${message}`);
-};
